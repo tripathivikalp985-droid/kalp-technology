@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalp Technology Web</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #4f46e5, #ec4899);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 15px 30px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    .logo h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tools input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 180px;
+    }
+
+    .tools button {
+      background: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #4f46e5;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tools button:hover {
+      background: #ec4899;
+      color: #fff;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .article {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .article:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    .article img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .article-content {
+      padding: 18px;
+    }
+
+    .article h3 {
+      font-size: 19px;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .article p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .author {
+      font-size: 13px;
+      color: #666;
+      font-style: italic;
+    }
+
+    .date {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Info sections */
+    .info-section {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      padding: 25px;
+      margin-top: 35px;
+    }
+
+    .info-section h2 {
+      font-size: 22px;
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 50px;
+      padding-bottom: 25px;
+    }
+
+    /* Popup form */
+    #articleForm {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      padding: 25px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+      border-radius: 10px;
+      width: 300px;
+      z-index: 100;
+    }
+
+    #articleForm input,
+    #articleForm textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #articleForm button {
+      width: 100%;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    #closeForm {
+      text-align: right;
+      margin-bottom: 5px;
+      cursor: pointer;
+      color: #666;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Kalp Logo">
+      <h1>Kalp Technology Web</h1>
+    </div>
+
+    <div class="tools">
+      <input type="text" id="search" placeholder="Search articles...">
+      <button onclick="generateArticle()">Add Tech Update</button>
+      <button onclick="openForm()">New Post</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="articles" class="articles"></section>
+
+    <div class="info-section">
+      <h2>About Us</h2>
+      <p><strong>Vikalp Tripathi</strong></p>
+      <p>Information Technology</p>
+      <p>Chhatrapati Sahu Ji Maharaj Government Polytechnic, Ambedkarnagar</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Contact Us</h2>
+      <p>📞 <strong>9598039193</strong></p>
+      <p>For any queries or collaboration, feel free to contact.</p>
+    </div>
+  </div>
+
+  <footer>
+    Made with ❤️ by <b>Vikalp Tripathi</b> • Kalp Technology Web
+  </footer>
+
+  <!-- Post Form -->
+  <div id="articleForm">
+    <div id="closeForm" onclick="closeForm()">✖</div>
+    <h3>New Article</h3>
+    <input type="text" id="title" placeholder="Title">
+    <textarea id="content" rows="4" placeholder="Write something..."></textarea>
+    <button onclick="addArticle()">Post</button>
+  </div>
+
+  <script>
+    const articlesContainer = document.getElementById("articles");
+    const form = document.getElementById("articleForm");
+
+    function randomDate() {
+      const today = new Date();
+      const daysAgo = Math.floor(Math.random() * 10) + 1;
+      const date = new Date(today);
+      date.setDate(today.getDate() - daysAgo);
+      return date.toLocaleDateString();
+    }
+
+    const articles = [
+      {
+        title: "Machine Learning Growth",
+        content: "Machine Learning algorithms are driving innovation in every field—from automation to predictive analysis—helping industries make faster and smarter decisions.",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80"
+      },
+      {
+        title: "AI and Cybersecurity",
+        content: "Cybersecurity systems are getting smarter with AI-driven tools that detect, prevent, and respond to attacks in real time, improving online safety for everyone.",
+        img: "https://images.unsplash.com/photo-1591696205602-79f58d1d53c7?w=1200&q=80"
+      },
+      {
+        title: "AI in Agriculture",
+        content: "AI-based tools in agriculture help farmers analyze soil, predict crop yield, and use resources efficiently, ensuring sustainable farming and better productivity.",
+        img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1200&q=80"
+      },
+      {
+        title: "Future of AI",
+        content: "From robotics to data analytics, artificial intelligence continues to evolve rapidly, making industries more efficient and shaping the next era of technology.",
+        img: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=1200&q=80"
+      }
+    ];
+
+    function loadArticles() {
+      articles.forEach(item => {
+        const date = randomDate();
+        const card = `
+          <div class="article">
+            <img src="${item.img}" alt="${item.title}">
+            <div class="article-content">
+              <h3>${item.title}</h3>
+              <p>${item.content}</p>
+              <div class="author">Posted by <b>Vikalp Tripathi</b></div>
+              <div class="date">📅 ${date}</div>
+            </div>
+          </div>`;
+        articlesContainer.insertAdjacentHTML("beforeend", card);
+      });
+    }
+
+    function generateArticle() {
+      const ideas = [
+        "AI-powered robotics are simplifying industrial workflows across the globe.",
+        "Edge computing is improving data processing speeds by bringing AI closer to users.",
+        "Automation tools in 2025 are helping startups achieve global scalability.",
+        "Tech innovation is reshaping daily life through smart assistants and IoT devices."
+      ];
+
+      const idea = ideas[Math.floor(Math.random() * ideas.length)];
+      const date = randomDate();
+      const newPost = `
+        <div class="article">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80" alt="Tech Update">
+          <div class="article-content">
+            <h3>Latest Tech Insight</h3>
+            <p>${idea}</p>
+            <div class="author">Posted by <b>Vikalp Tripathi</b></div>
+            <div class="date">📅 ${date}</div>
+          </div>
+        </div>`;
+      articlesContainer.insertAdjacentHTML("afterbegin", newPost);
+    }
+
+    function openForm() {
+      form.style.display = "block";
+    }
+
+    function closeForm() {
+      form.style.display = "none";
+    }
+
+    function addArticle() {
+      const title = document.getElementById("title").value.trim();
+      const content = document.getElementById("content").value.trim();
+
+      if (!title || !content) return;
+
+      const date = randomDate();
+      const newArticle = `
+        <div class="article">
+          <img src="https://images.unsplash.com/photo-1526378728713-4f9efc9ec414?w=1200&q=80" alt="${title}">
+          <div class="article-content">
+            <h3>${title}</h3>
+            <p>${content}</p>
+            <div class="author">Posted by <b>Vikalp Tripathi</b></div>
+            <div class="date">📅 ${date}</div>
+          </div>
+        </div>`;
+
+      articlesContainer.insertAdjacentHTML("afterbegin", newArticle);
+      document.getElementById("title").value = "";
+      document.getElementById("content").value = "";
+      closeForm();
+    }
+
+    window.onload = loadArticles;
+  </script>
+</body>
+</html>
